@@ -1,23 +1,21 @@
-DROP TABLE IF EXISTS ItemPedido;
-DROP TABLE IF EXISTS Pedido;
-DROP TABLE IF EXISTS Produto;
-DROP TABLE IF EXISTS Cliente;
+-- Cria as tabelas somente quando ainda não existem.
+-- Para reiniciar um banco de testes, faça backup e remova-o manualmente.
 
-CREATE TABLE Cliente (
+CREATE TABLE IF NOT EXISTS Cliente (
     id_cliente INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(150) UNIQUE NOT NULL,
     data_cadastro DATE NOT NULL
 );
 
-CREATE TABLE Produto (
+CREATE TABLE IF NOT EXISTS Produto (
     id_produto INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     descricao VARCHAR(255),
     preco DECIMAL(10,2)
 );
 
-CREATE TABLE Pedido (
+CREATE TABLE IF NOT EXISTS Pedido (
     id_pedido INT AUTO_INCREMENT PRIMARY KEY,
     id_cliente INT,
     data_pedido DATE,
@@ -25,7 +23,7 @@ CREATE TABLE Pedido (
     FOREIGN KEY (id_cliente) REFERENCES Cliente(id_cliente)
 );
 
-CREATE TABLE ItemPedido (
+CREATE TABLE IF NOT EXISTS ItemPedido (
     id_item INT AUTO_INCREMENT PRIMARY KEY,
     id_pedido INT,
     id_produto INT,
