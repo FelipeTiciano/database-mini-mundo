@@ -1,3 +1,4 @@
-DROP DATABASE IF EXISTS empresa_db;
-CREATE DATABASE empresa_db;
+-- Cria o banco somente se ele ainda não existir.
+-- Não apaga dados existentes automaticamente.
+CREATE DATABASE IF NOT EXISTS empresa_db;
 USE empresa_db;
