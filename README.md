@@ -1,52 +1,35 @@
-# 🏢 Projeto SQL – Mini-mundo "empresa_db"
+# Projeto SQL – Mini-mundo "empresa_db"
 
-Este projeto consiste na **criação e manipulação de um banco de dados relacional** utilizando **MySQL**, aplicado em um cenário de exemplo para uma empresa.  
-Ele abrange **criação de database e tabelas, inserção de dados, consultas, atualizações e exclusões**, seguindo boas práticas de SQL.
+Este projeto demonstra a criação e manipulação de um banco de dados relacional MySQL para uma empresa fictícia.
 
----
+## Estrutura dos arquivos
 
-## 📁 Estrutura dos Arquivos
-
-Os arquivos estão numerados para execução na ordem correta:
+Execute os scripts na ordem indicada, revisando cada comando antes de rodá-lo em qualquer banco que contenha dados importantes.
 
 | Nº | Arquivo | Descrição |
-|----|---------|-----------|
-| 01 | `01_create_database.sql` | Cria o database `empresa_db`. |
-| 02 | `02_create_tables.sql` | Criação das tabelas `Cliente`, `Produto`, `Pedido` e `ItemPedido`.<br>Inclui `DROP TABLE IF EXISTS` para evitar erros. |
-| 03 | `03_insert_data.sql` | Insere dados iniciais nas tabelas (`INSERT INTO`). |
-| 04 | `04_select_queries.sql` | Consultas de teste (`SELECT`) com condições, ordenações e `JOIN`s. |
-| 05 | `05_update_data.sql` | Atualiza dados existentes nas tabelas (`UPDATE`) com condições específicas. |
-| 06 | `06_delete_data.sql` | Remove dados das tabelas (`DELETE`) com condições específicas. |
+|---|---|---|
+| 01 | `01_create_database.sql` | Cria o banco `empresa_db` somente se ele não existir. |
+| 02 | `02_create_tables.sql` | Cria as tabelas Cliente, Produto, Pedido e ItemPedido somente se ainda não existirem. |
+| 03 | `3_Insert_data.sql` | Insere dados de exemplo. |
+| 04 | `4_Select_QUERIES.sql` | Executa consultas SELECT e JOIN. |
+| 05 | `5_Update_data.sql` | Atualiza um registro de exemplo. |
+| 06 | `6_Delete_data.sql` | Arquivo reservado para exemplos de exclusão; atualmente está vazio. |
 
----
+## Segurança e preservação de dados
 
-## ⚡ Como Executar
+- Os scripts 01 e 02 não executam `DROP DATABASE` nem `DROP TABLE`; usam `IF NOT EXISTS` para evitar exclusões automáticas.
+- `IF NOT EXISTS` não atualiza a estrutura de tabelas já existentes. Alterações de esquema devem ser feitas com migrações revisadas.
+- Antes de executar scripts em um banco real, faça backup e confira o banco selecionado no MySQL Workbench.
+- Revise cuidadosamente qualquer comando `UPDATE` ou `DELETE` e confirme se a cláusula `WHERE` identifica somente os registros desejados.
+- Para reiniciar um ambiente de testes, faça backup e remova manualmente apenas o banco de testes correto. Nunca use comandos destrutivos em bases com dados importantes.
 
-1. Abra o **MySQL Workbench**.  
-2. Crie uma conexão com o servidor local:  
-   - **Host:** localhost  
-   - **Porta:** 3306  
-   - **Usuário:** root  
-   - **Senha:** sua senha definida na instalação  
-3. Abra cada arquivo SQL na **ordem numérica** e clique em **raio (Execute)**.  
-4. Verifique as mensagens de execução para garantir que os comandos rodaram corretamente.
+## Como executar
 
-> **Segurança:** os scripts de criação não apagam mais bancos ou tabelas existentes. Eles usam `IF NOT EXISTS`. Para reiniciar um ambiente de testes, faça backup e exclua manualmente apenas o banco de testes correto. Nunca execute scripts destrutivos em uma base com dados importantes.
+1. Abra o MySQL Workbench.
+2. Conecte-se ao servidor local.
+3. Confira o nome do banco selecionado.
+4. Abra os scripts e execute um de cada vez, na ordem, verificando o resultado de cada etapa.
 
----
+## Objetivo
 
-## 📝 Observações
-
-- Todos os scripts utilizam **aspas simples `'`** corretas para SQL.  
-- O projeto segue **boa prática de versionamento**: arquivos separados por funcionalidade.  
-- As consultas (`SELECT`) são apenas para testes e visualização de dados inseridos.  
-- Esse projeto é ideal para **estudo de manipulação de dados com SQL (DML)**.
-
----
-
-## 🎯 Objetivo do Projeto
-
-- Aplicar comandos SQL para manipulação de dados reais.  
-- Desenvolver scripts completos e funcionais.  
-- Integrar conhecimentos de **modelagem, normalização, integridade e DML**.  
-- Exercitar **aprendizado autônomo** lidando com erros e mensagens do sistema.
+Praticar criação de banco e tabelas, inserção, consultas, atualizações, exclusões, integridade referencial e versionamento de scripts SQL.
