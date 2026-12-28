@@ -31,7 +31,7 @@ Os arquivos estão numerados para execução na ordem correta:
 3. Abra cada arquivo SQL na **ordem numérica** e clique em **raio (Execute)**.  
 4. Verifique as mensagens de execução para garantir que os comandos rodaram corretamente.
 
-> 💡 Dica: os arquivos já incluem `DROP DATABASE` e `DROP TABLE IF EXISTS`, garantindo que podem ser executados do zero sem erros.
+> **Segurança:** os scripts de criação não apagam mais bancos ou tabelas existentes. Eles usam `IF NOT EXISTS`. Para reiniciar um ambiente de testes, faça backup e exclua manualmente apenas o banco de testes correto. Nunca execute scripts destrutivos em uma base com dados importantes.
 
 ---
 
